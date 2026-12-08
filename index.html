@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OA 薪酬查询</title>
+  <style>
+    body { margin: 2rem auto; padding: 0 1.25rem; max-width: 52rem; font: 16px/1.5 system-ui, sans-serif; color: #18263b; background: #f6f8fb; }
+    section { background: white; padding: 1rem 1.5rem; margin: 1rem 0; border: 1px solid #ced8e5; border-radius: .5rem; }
+    form { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; }
+    [hidden] { display: none; }
+    label { display: grid; gap: .25rem; }
+    input, select, button { font: inherit; padding: .3rem .5rem; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; padding: .4rem; border-bottom: 1px solid #ced8e5; }
+  </style>
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <h1>OA 薪酬查询</h1>
+  <section>
+    <form id="login">
+      <label>演示身份
+        <select name="identity"><option value="manager">甲公司薪酬专员</option><option value="finance">集团财务</option></select>
+      </label>
+      <button>切换身份</button>
+    </form>
+    <p id="identity" role="status">请选择身份。</p>
+  </section>
+  <section>
+    <h2>手工查询</h2>
+    <form id="query" hidden>
+      <label>交易开始日<input name="from" type="date" value="2026-01-01"></label>
+      <label>交易结束日<input name="to" type="date" value="2026-01-31"></label>
+      <label>工资所属月<input name="period" type="month"></label>
+      <label>企业<select name="company" id="company"></select></label>
+      <button>查询</button>
+    </form>
+    <p>可按银行交易日、工资所属月或同时按两个条件筛选。仅看某批工资累计发放时，清空交易日期。</p>
+    <p id="status" role="status"></p>
+    <div id="output"></div>
+  </section>
+</body>
+</html>
