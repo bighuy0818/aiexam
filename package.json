@@ -4,6 +4,8 @@
   "type": "module",
   "engines": { "node": ">=24" },
   "scripts": {
+    "test": "PAYROLL_LIVE=0 node --test acceptance.test.ts assistant.test.ts",
+    "test:live": "PAYROLL_LIVE=1 node --env-file=.env --test acceptance.test.ts",
     "start": "node --env-file-if-exists=.env server.ts"
   }
 }

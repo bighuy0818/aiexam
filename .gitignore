@@ -1,2 +1,13 @@
 node_modules/
 .env
+.env.*
+!.env.example
+.DS_Store
+*.log
+.npmrc
+.idea/
+.vscode/
+*.pem
+*.key
+playwright-report/
+test-results/
